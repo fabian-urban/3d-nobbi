@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Printing Service | Impressum</title>
+    <!-- Google Fonts: Roboto & Material Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Specific page padding for header offset */
+        main { padding-top: 64px; }
+        .page-header { background-color: var(--md-sys-color-primary); color: white; padding: var(--space-xl) 0; }
+        .page-header h1 { color: white; margin-bottom: var(--space-xs); font-size: 2.5rem; }
+        
+        .legal-content h2 { margin-top: var(--space-lg); margin-bottom: var(--space-sm); font-size: 1.5rem; }
+        .legal-content h3 { margin-top: var(--space-md); margin-bottom: var(--space-xs); font-size: 1.2rem; }
+        .legal-content p { margin-bottom: var(--space-md); }
+    </style>
+</head>
+<body>
+
+    <!-- App Bar (Navigation) -->
+    <header class="app-bar" id="appBar">
+        <div class="container app-bar-content">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="3D-Nobbi Logo" class="logo-img">
+                </a>
+            </div>
+            
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html">Startseite</a></li>
+                    <li><a href="projekte.html">Projekte</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <nav class="mobile-nav" id="mobileNav">
+        <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="projekte.html">Projekte</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="impressum.html" class="active">Impressum</a></li>
+        </ul>
+    </nav>
+    <div class="backdrop" id="navBackdrop"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Impressum & Datenschutz</h1>
+            </div>
+        </section>
+
+        <!-- Legal Content -->
+        <section class="section">
+            <div class="container max-w-800" style="max-width: 800px; margin: 0 auto;">
+                
+                <div class="card" style="padding: var(--space-xl); margin-bottom: var(--space-xl);">
+                    <div class="legal-content">
+                        <h2>Angaben gemäß § 5 TMG</h2>
+                        <p>
+                            Max Mustermann<br>
+                            3D-Nobbi<br>
+                            Musterstraße 1<br>
+                            12345 Musterstadt
+                        </p>
+
+                        <h2>Kontakt</h2>
+                        <p>
+                            Telefon: +49 (0) 123 44 55 66<br>
+                            E-Mail: info@3d-nobbi.de
+                        </p>
+
+                        <h2>Umsatzsteuer-ID</h2>
+                        <p>
+                            Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br>
+                            DE999999999
+                        </p>
+
+                        <h2>Verbraucher&shy;streit&shy;beilegung/Universal&shy;schlichtungs&shy;stelle</h2>
+                        <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+                        
+                        <hr style="margin: var(--space-xl) 0; border: none; border-top: 1px solid var(--md-sys-color-outline);">
+                        
+                        <h2>Datenschutzerklärung</h2>
+                        <h3>1. Datenschutz auf einen Blick</h3>
+                        <p><strong>Allgemeine Hinweise</strong><br>
+                        Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.</p>
+                        
+                        <p><strong>Datenerfassung auf dieser Website (AWS CloudFront / S3)</strong><br>
+                        Die Datenverarbeitung auf dieser Website erfolgt auf der Infrastruktur von Amazon Web Services (AWS). Beim Abruf dieser statischen Webseite werden Systemlogs generiert (IP-Adresse, Browser, Zeitpunkt). Dies ist technisch für die Auslieferung der Webseite über das Internet erforderlich.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="3D-Nobbi Logo" class="footer-logo">
+                <p class="footer-desc">Dein lokaler 3D-Druck Service für kreative und technische Lösungen.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Startseite</a></li>
+                    <li><a href="projekte.html">Projekte</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-legal">
+                <h4>Rechtliches</h4>
+                <ul>
+                    <li><a href="impressum.html">Impressum / Datenschutz</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; <span id="year"></span> 3D-Nobbi. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>

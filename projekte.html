@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Printing Service | Projekte</title>
+    <!-- Google Fonts: Roboto & Material Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Specific page padding for header offset */
+        main { padding-top: 64px; }
+        .page-header { background-color: var(--md-sys-color-primary); color: white; padding: var(--space-xl) 0; }
+        .page-header h1 { color: white; margin-bottom: var(--space-xs); font-size: 2.5rem; }
+        .page-header p { color: rgba(255,255,255,0.8); }
+    </style>
+</head>
+<body>
+
+    <!-- App Bar (Navigation) -->
+    <header class="app-bar" id="appBar">
+        <div class="container app-bar-content">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="3D-Nobbi Logo" class="logo-img">
+                </a>
+            </div>
+            
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html">Startseite</a></li>
+                    <li><a href="projekte.html" class="active">Projekte</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <nav class="mobile-nav" id="mobileNav">
+        <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="projekte.html" class="active">Projekte</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
+        </ul>
+    </nav>
+    <div class="backdrop" id="navBackdrop"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Unsere Projekte</h1>
+                <p>Eine Auswahl erfolgreich gedruckter 3D-Modelle.</p>
+            </div>
+        </section>
+
+        <!-- Project Gallery -->
+        <section class="section">
+            <div class="container">
+                <div class="grid project-grid">
+                    
+                    <!-- Project 1 -->
+                    <!-- Note: data-image attribute is used by JS for the lightbox -->
+                    <!-- Placeholder images from unspash source that relate to 3d printing/tech -->
+                    <div class="card project-card" data-image="https://images.unsplash.com/photo-1616423640778-28d1b53229bd?auto=format&fit=crop&q=80&w=800">
+                        <div class="project-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1616423640778-28d1b53229bd?auto=format&fit=crop&q=80&w=400" alt="3D gedruckter Prototyp" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Maschinenbau Prototyp</h3>
+                            <p>PETG – Hohe Stabilität für mechanische Belastung.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="card project-card" data-image="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&q=80&w=800">
+                        <div class="project-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&q=80&w=400" alt="Ersatzteil Zahnrad" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Ersatzteil Getriebe</h3>
+                            <p>ABS – Hitzebeständig und verschleißfest.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="card project-card" data-image="https://images.unsplash.com/photo-1631558230554-7389a9159939?auto=format&fit=crop&q=80&w=800">
+                        <div class="project-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1631558230554-7389a9159939?auto=format&fit=crop&q=80&w=400" alt="Architekturmodell" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Architekturmodell</h3>
+                            <p>PLA – Feinste Details für Präsentationszwecke.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="card project-card" data-image="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=800">
+                        <div class="project-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=400" alt="Kreatives Design" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Dekorationsobjekt</h3>
+                            <p>Silk PLA – Glänzendes Finish ohne Nachbearbeitung.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox Element (Hidden by default) -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose" aria-label="Schließen">
+                <span class="material-icons">close</span>
+            </button>
+            <img src="" alt="Großansicht" class="lightbox-img" id="lightboxImg">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="3D-Nobbi Logo" class="footer-logo">
+                <p class="footer-desc">Dein lokaler 3D-Druck Service für kreative und technische Lösungen.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Startseite</a></li>
+                    <li><a href="projekte.html">Projekte</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-legal">
+                <h4>Rechtliches</h4>
+                <ul>
+                    <li><a href="impressum.html">Impressum / Datenschutz</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; <span id="year"></span> 3D-Nobbi. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>

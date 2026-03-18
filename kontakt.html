@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Printing Service | Kontakt</title>
+    <!-- Google Fonts: Roboto & Material Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Specific page padding for header offset */
+        main { padding-top: 64px; }
+        .page-header { background-color: var(--md-sys-color-primary); color: white; padding: var(--space-xl) 0; }
+        .page-header h1 { color: white; margin-bottom: var(--space-xs); font-size: 2.5rem; }
+        .page-header p { color: rgba(255,255,255,0.8); }
+        
+        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); margin-top: var(--space-xl); }
+        .contact-info-list { list-style: none; margin-top: var(--space-lg); }
+        .contact-info-list li { display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
+        .contact-info-list .material-icons { color: var(--md-sys-color-primary); background: #E8F0FE; padding: 12px; border-radius: 50%; }
+        
+        @media (max-width: 768px) {
+            .contact-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- App Bar (Navigation) -->
+    <header class="app-bar" id="appBar">
+        <div class="container app-bar-content">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="3D-Nobbi Logo" class="logo-img">
+                </a>
+            </div>
+            
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html">Startseite</a></li>
+                    <li><a href="projekte.html">Projekte</a></li>
+                    <li><a href="kontakt.html" class="active">Kontakt</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <nav class="mobile-nav" id="mobileNav">
+        <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="projekte.html">Projekte</a></li>
+            <li><a href="kontakt.html" class="active">Kontakt</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
+        </ul>
+    </nav>
+    <div class="backdrop" id="navBackdrop"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Kontaktiere uns</h1>
+                <p>Hast du ein Modell oder eine Idee? Lass uns darüber sprechen.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section">
+            <div class="container">
+                
+                <div class="contact-container">
+                    
+                    <!-- Contact Form -->
+                    <div class="card" style="padding: var(--space-xl);">
+                        <h2 style="margin-bottom: var(--space-lg);">Schreib eine Nachricht</h2>
+                        <!-- Note: Since this is a static AWS S3 page, the form action needs a backend like Formspree or AWS API Gateway to send emails. Or default to mailto. -->
+                        <form action="mailto:info@3d-nobbi.de?subject=Anfrage über Webseite" method="post" enctype="text/plain">
+                            
+                            <div class="form-group">
+                                <input type="text" id="name" name="Name" class="md-input" placeholder=" " required>
+                                <label for="name" class="md-label">Dein Name</label>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="email" id="email" name="Email" class="md-input" placeholder=" " required>
+                                <label for="email" class="md-label">Deine E-Mail-Adresse</label>
+                            </div>
+
+                            <div class="form-group">
+                                <textarea id="message" name="Nachricht" class="md-input" placeholder=" " required></textarea>
+                                <label for="message" class="md-label">Deine Nachricht & Details zum Druckobjekt</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary ripple" style="width: 100%;">Nachricht Senden (via Mail-Client)</button>
+                            <p style="margin-top: var(--space-sm); font-size: 0.8rem; text-align: center;">Da sich die Webseite dauerhaft im Aufbau befindet, öffnet dieser Button standardmäßig dein lokales E-Mail Programm.</p>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div>
+                        <div style="padding-left: var(--space-lg);">
+                            <h2 style="margin-bottom: var(--space-lg);">Direkter Kontakt</h2>
+                            <p>Du kannst uns natürlich auch jederzeit direkt über E-Mail oder Telefon erreichen, wenn du z.B. direkt STL-Dateien anhängen möchtest.</p>
+                            
+                            <ul class="contact-info-list">
+                                <li>
+                                    <span class="material-icons">email</span>
+                                    <div>
+                                        <strong>E-Mail</strong><br>
+                                        <a href="mailto:info@3d-nobbi.de">info@3d-nobbi.de</a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="material-icons">phone</span>
+                                    <div>
+                                        <strong>Telefon</strong><br>
+                                        <a href="tel:+491234567890">+49 123 456 7890</a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="material-icons">location_on</span>
+                                    <div>
+                                        <strong>Standort</strong><br>
+                                        Musterstadt, Deutschland<br>
+                                        (Kein lokales Ladengeschäft)
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="3D-Nobbi Logo" class="footer-logo">
+                <p class="footer-desc">Dein lokaler 3D-Druck Service für kreative und technische Lösungen.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Startseite</a></li>
+                    <li><a href="projekte.html">Projekte</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-legal">
+                <h4>Rechtliches</h4>
+                <ul>
+                    <li><a href="impressum.html">Impressum / Datenschutz</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; <span id="year"></span> 3D-Nobbi. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>
