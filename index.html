@@ -1,8 +1,17 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            const saved = localStorage.getItem('theme');
+            if (saved) {
+                document.documentElement.setAttribute('data-theme', saved);
+            }
+        })();
+    </script>
     <title>3D Printing Service | Startseite</title>
     <!-- Google Fonts: Roboto & Material Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,42 +20,27 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="shortcut icon" href="images/favicon.ico">
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Professioneller 3D-Druck Service in Eschweiler – FDM &amp; SLA Druck für Prototypen, Ersatzteile und kreative Projekte. Über 30 Jahre Erfahrung im Formenbau. Jetzt Angebot anfragen!">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="3D-Nobbi – Dein 3D-Druck Service">
+    <meta property="og:description"
+        content="Hochpräzise 3D-Drucke vom Experten mit über 30 Jahren Erfahrung im Formenbau. FDM &amp; SLA für Prototypen, Ersatzteile und kreative Projekte.">
+    <meta property="og:locale" content="de_DE">
 </head>
+
 <body>
 
-    <!-- App Bar (Navigation) -->
-    <header class="app-bar" id="appBar">
-        <div class="container app-bar-content">
-            <div class="logo">
-                <a href="index.html">
-                    <img src="images/logo.png" alt="3D-Nobbi Logo" class="logo-img">
-                </a>
-            </div>
-            
-            <nav class="desktop-nav">
-                <ul>
-                    <li><a href="index.html" class="active">Startseite</a></li>
-                    <li><a href="projekte.html">Projekte</a></li>
-                    <li><a href="kontakt.html">Kontakt</a></li>
-                </ul>
-            </nav>
-
-            <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">
-                <span class="material-icons">menu</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Mobile Navigation Overlay -->
-    <nav class="mobile-nav" id="mobileNav">
-        <ul>
-            <li><a href="index.html" class="active">Startseite</a></li>
-            <li><a href="projekte.html">Projekte</a></li>
-            <li><a href="kontakt.html">Kontakt</a></li>
-            <li><a href="impressum.html">Impressum</a></li>
-        </ul>
-    </nav>
-    <div class="backdrop" id="navBackdrop"></div>
+    <!-- Navigation (von components.js befüllt) -->
+    <div id="nav-root"></div>
 
     <!-- Main Content -->
     <main>
@@ -55,12 +49,68 @@
         <section class="hero">
             <div class="container hero-content">
                 <h1 class="hero-title">Deine Ideen,<br>greifbar in 3D.</h1>
-                <p class="hero-subtitle">Professioneller und kostengünstiger 3D-Druck Service für Prototypen, Ersatzteile und kreative Projekte.</p>
+                <p class="hero-subtitle">Professioneller und kostengünstiger 3D-Druck Service für Prototypen,
+                    Ersatzteile und kreative Projekte.</p>
                 <div class="hero-buttons">
                     <a href="projekte.html" class="btn btn-primary ripple">Projekte ansehen</a>
-                    <a href="kontakt.html" class="btn btn-outline ripple" style="background-color: var(--md-sys-color-surface);">Jetzt anfragen</a>
+                    <a href="kontakt.html" class="btn btn-outline ripple"
+                        style="background-color: var(--md-sys-color-surface);">Jetzt anfragen</a>
                 </div>
             </div>
+        </section>
+
+        <!-- Showcase Section (Apple-like horizontal preview) -->
+        <section class="showcase-section">
+            <h2 class="section-title showcase-title">Highlights</h2>
+            <div class="showcase-carousel" id="showcaseCarousel">
+                <div class="showcase-card large">
+                    <div class="card-media">
+                        <img src="./images/alemannia/alemannia-logo-stand-horizontal.jpg" alt="Alemannia Aachen Logo">
+                    </div>
+                    <div class="headline">Präzision trifft Realität</div>
+                    <div class="showcase-overlay">
+                        <div class="showcase-caption">Hochpräzise 3D-Drucke mit modernen FDM- und SLA-Verfahren für
+                            deine anspruchsvollsten Projekte.</div>
+                    </div>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="card-media">
+                        <img src="./images/ktm/ktm-logo.jpg" alt="KTM Logo">
+                    </div>
+                    <div class="showcase-overlay">
+                        <div class="showcase-caption">Motorsportinspiriertes 3D-Druckprojekt mit Bremsscheiben- und
+                            Fahrwerkselementen. Die abnehmbare Scheibe dient gleichzeitig als Shottray für Shotgläser.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="card-media">
+                        <img src="https://images.unsplash.com/photo-1609862776364-897efc7dafdb?auto=format&fit=crop&q=80&w=1600"
+                            alt="Project Preview 3">
+                    </div>
+                    <div class="showcase-overlay">
+                        <div class="showcase-caption">Feine Details für Architektur- und Designmodelle.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="container" style="text-align:center;">
+                <div class="showcase-controls">
+                    <button class="showcase-nav-btn" id="showcasePrev" aria-label="Vorherige Folie">
+                        <span class="material-icons">chevron_left</span>
+                    </button>
+                    <div class="showcase-dots" aria-hidden="true">
+                        <button class="active" aria-label="dot 1"></button>
+                        <button aria-label="dot 2"></button>
+                        <button aria-label="dot 3"></button>
+                    </div>
+                    <button class="showcase-nav-btn" id="showcaseNext" aria-label="Nächste Folie">
+                        <span class="material-icons">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+
         </section>
 
         <!-- Features Section -->
@@ -74,16 +124,19 @@
                             <span class="material-icons">precision_manufacturing</span>
                         </div>
                         <h3 class="card-title">Hohe Präzision</h3>
-                        <p class="card-text">Wir drucken mit modernen FDM/SLA Druckern für bestmögliche Details und Passgenauigkeit deiner Bauteile.</p>
+                        <p class="card-text">Wir drucken mit modernen FDM/SLA Druckern für bestmögliche Details und
+                            Passgenauigkeit deiner Bauteile.</p>
                     </div>
 
                     <!-- Feature Card 2 -->
                     <div class="card feature-card">
                         <div class="card-icon">
-                            <span class="material-icons">speed</span>
+                            <span class="material-icons">engineering</span>
                         </div>
-                        <h3 class="card-title">Schnelle Umsetzung</h3>
-                        <p class="card-text">Von der Idee zum fertigen Objekt in kürzester Zeit. Wir bearbeiten Aufträge zügig und zuverlässig.</p>
+                        <h3 class="card-title">Erfahrung</h3>
+                        <p class="card-text">
+                            30+ Jahre Erfahrung als 3D-Konstrukteur im Formenbau.<br>
+                            5+ Jahre Erfahrung im 3D-Druck.</p>
                     </div>
 
                     <!-- Feature Card 3 -->
@@ -92,7 +145,8 @@
                             <span class="material-icons">eco</span>
                         </div>
                         <h3 class="card-title">Materialvielfalt</h3>
-                        <p class="card-text">Ob PLA, PETG, ABS oder flexible Materialien – wir beraten dich zum idealen Material für deinen Anwendungsfall.</p>
+                        <p class="card-text">Ob PLA, PETG, ABS oder flexible Materialien – wir beraten dich zum idealen
+                            Material für deinen Anwendungsfall.</p>
                     </div>
                 </div>
             </div>
@@ -103,43 +157,20 @@
             <div class="container cta-container card">
                 <div class="cta-content">
                     <h2>Bereit für deinen Druck?</h2>
-                    <p>Sende uns einfach deine 3D-Modelle (.stl, .obj) oder beschreibe uns deine Idee, und wir machen dir ein unverbindliches Angebot.</p>
+                    <p>Sende uns einfach deine 3D-Modelle (.stl, .obj) oder beschreibe uns deine Idee, und wir machen
+                        dir ein unverbindliches Angebot.</p>
                     <a href="kontakt.html" class="btn btn-primary ripple">Kontakt aufnehmen</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-brand">
-                <img src="images/logo.png" alt="3D-Nobbi Logo" class="footer-logo">
-                <p class="footer-desc">Dein lokaler 3D-Druck Service für kreative und technische Lösungen.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Navigation</h4>
-                <ul>
-                    <li><a href="index.html">Startseite</a></li>
-                    <li><a href="projekte.html">Projekte</a></li>
-                    <li><a href="kontakt.html">Kontakt</a></li>
-                </ul>
-            </div>
-            <div class="footer-legal">
-                <h4> Rechtliches</h4>
-                <ul>
-                    <li><a href="impressum.html">Impressum / Datenschutz</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; <span id="year"></span> 3D-Nobbi. Alle Rechte vorbehalten.</p>
-            </div>
-        </div>
-    </footer>
+    <!-- Footer (von components.js befüllt) -->
+    <div id="footer-root"></div>
 
-    <!-- Custom JS -->
+    <!-- Scripts -->
+    <script src="js/components.js"></script>
     <script src="js/main.js"></script>
 </body>
+
 </html>

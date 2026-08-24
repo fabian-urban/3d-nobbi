@@ -1,8 +1,17 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            const saved = localStorage.getItem('theme');
+            if (saved) {
+                document.documentElement.setAttribute('data-theme', saved);
+            }
+        })();
+    </script>
     <title>3D Printing Service | Kontakt</title>
     <!-- Google Fonts: Roboto & Material Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,58 +20,27 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        /* Specific page padding for header offset */
-        main { padding-top: 64px; }
-        .page-header { background-color: var(--md-sys-color-primary); color: white; padding: var(--space-xl) 0; }
-        .page-header h1 { color: white; margin-bottom: var(--space-xs); font-size: 2.5rem; }
-        .page-header p { color: rgba(255,255,255,0.8); }
-        
-        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); margin-top: var(--space-xl); }
-        .contact-info-list { list-style: none; margin-top: var(--space-lg); }
-        .contact-info-list li { display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
-        .contact-info-list .material-icons { color: var(--md-sys-color-primary); background: #E8F0FE; padding: 12px; border-radius: 50%; }
-        
-        @media (max-width: 768px) {
-            .contact-container { grid-template-columns: 1fr; }
-        }
-    </style>
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="shortcut icon" href="images/favicon.ico">
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Kontaktiere 3D-Nobbi für deinen 3D-Druck Auftrag in Eschweiler. Schick uns dein Modell oder beschreibe deine Idee – wir machen dir ein kostenloses Angebot.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kontakt – 3D-Nobbi 3D-Druck Service">
+    <meta property="og:description"
+        content="Jetzt Anfrage stellen: STL-Datei einsenden oder Idee beschreiben. Kostenlose Beratung und unverbindliches Angebot.">
+    <meta property="og:locale" content="de_DE">
 </head>
+
 <body>
 
-    <!-- App Bar (Navigation) -->
-    <header class="app-bar" id="appBar">
-        <div class="container app-bar-content">
-            <div class="logo">
-                <a href="index.html">
-                    <img src="images/logo.png" alt="3D-Nobbi Logo" class="logo-img">
-                </a>
-            </div>
-            
-            <nav class="desktop-nav">
-                <ul>
-                    <li><a href="index.html">Startseite</a></li>
-                    <li><a href="projekte.html">Projekte</a></li>
-                    <li><a href="kontakt.html" class="active">Kontakt</a></li>
-                </ul>
-            </nav>
-
-            <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">
-                <span class="material-icons">menu</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Mobile Navigation Overlay -->
-    <nav class="mobile-nav" id="mobileNav">
-        <ul>
-            <li><a href="index.html">Startseite</a></li>
-            <li><a href="projekte.html">Projekte</a></li>
-            <li><a href="kontakt.html" class="active">Kontakt</a></li>
-            <li><a href="impressum.html">Impressum</a></li>
-        </ul>
-    </nav>
-    <div class="backdrop" id="navBackdrop"></div>
+    <!-- Navigation (von components.js befüllt) -->
+    <div id="nav-root"></div>
 
     <!-- Main Content -->
     <main>
@@ -77,15 +55,26 @@
         <!-- Contact Section -->
         <section class="section">
             <div class="container">
-                
+
                 <div class="contact-container">
-                    
+
                     <!-- Contact Form -->
-                    <div class="card" style="padding: var(--space-xl);">
+                    <div class="card contact-card">
                         <h2 style="margin-bottom: var(--space-lg);">Schreib eine Nachricht</h2>
-                        <!-- Note: Since this is a static AWS S3 page, the form action needs a backend like Formspree or AWS API Gateway to send emails. Or default to mailto. -->
-                        <form action="mailto:info@3d-nobbi.de?subject=Anfrage über Webseite" method="post" enctype="text/plain">
-                            
+
+                        <!--
+                            SETUP FORMSPREE:
+                            1. Registriere dich kostenlos auf https://formspree.io
+                            2. Erstelle ein neues Formular und kopiere deine Form-ID (z. B. "xpwzeqrl")
+                            3. Ersetze YOUR_FORM_ID unten mit deiner persönlichen ID
+                        -->
+                        <form id="contactForm" action="https://formsubmit.co/creative.individual.design@gmail.com"
+                            method="POST" enctype="multipart/form-data">
+                            <!-- FormSubmit Konfiguration -->
+                            <input type="hidden" name="_subject" value="Neue Nachricht über 3D-Nobbi Website">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_next" id="_next" value="">
+
                             <div class="form-group">
                                 <input type="text" id="name" name="Name" class="md-input" placeholder=" " required>
                                 <label for="name" class="md-label">Dein Name</label>
@@ -97,41 +86,88 @@
                             </div>
 
                             <div class="form-group">
-                                <textarea id="message" name="Nachricht" class="md-input" placeholder=" " required></textarea>
-                                <label for="message" class="md-label">Deine Nachricht & Details zum Druckobjekt</label>
+                                <textarea id="message" name="Nachricht" class="md-input" placeholder=" "
+                                    required></textarea>
+                                <label for="message" class="md-label">Deine Nachricht &amp; Details zum
+                                    Druckobjekt</label>
                             </div>
 
-                            <button type="submit" class="btn btn-primary ripple" style="width: 100%;">Nachricht Senden (via Mail-Client)</button>
-                            <p style="margin-top: var(--space-sm); font-size: 0.8rem; text-align: center;">Da sich die Webseite dauerhaft im Aufbau befindet, öffnet dieser Button standardmäßig dein lokales E-Mail Programm.</p>
+                            <!-- Dateianhang (STL, 3MF, STEP, Bilder, etc.) -->
+                            <div class="form-group">
+                                <label for="attachment" class="file-input-label">
+                                    <span class="material-icons">attach_file</span>
+                                    <span id="fileName">Dateien anheften (STL, 3MF, STEP, PNG, max. 10MB)</span>
+                                </label>
+                                <input type="file" id="attachment" name="attachment"
+                                    accept=".stl,.3mf,.step,.stp,.obj,.ply,.zip,.rar,.png,.jpg,.jpeg,.pdf"
+                                    class="file-input" multiple>
+
+                                <!-- Dateivorschau & Speicher-Balken -->
+                                <div id="filePreviewContainer" class="file-preview-container" hidden>
+                                    <div id="filePreviewList" class="file-preview-list"></div>
+                                    <div class="file-size-info">
+                                        <div class="file-size-bar-bg">
+                                            <div id="fileSizeBar" class="file-size-bar"></div>
+                                        </div>
+                                        <span id="fileSizeText" class="file-size-text">0 MB / 10 MB</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Nachricht senden</button>
                         </form>
+
+                        <!-- Erfolgsmeldung -->
+                        <div class="form-feedback success" id="formSuccess" hidden>
+                            <span class="material-icons" style="font-size: 36px; color: #1E8E3E;">check_circle</span>
+                            <div>
+                                <h3 style="margin-bottom: 4px; color: #1E8E3E; font-weight: 500;">Vielen Dank für deine
+                                    Nachricht!</h3>
+                                <p style="margin-bottom: 16px;">Deine Anfrage wurde erfolgreich übermittelt. Wir melden
+                                    uns in Kürze bei dir.</p>
+                                <button type="button" id="resetFormBtn" class="btn btn-outline"
+                                    style="height: 36px; font-size: 0.8rem; padding: 0 16px;">Weitere Nachricht
+                                    senden</button>
+                            </div>
+                        </div>
+
+                        <!-- Fehlermeldung -->
+                        <div class="form-feedback error" id="formError" hidden>
+                            <span class="material-icons">error</span>
+                            <p>Es ist ein Fehler aufgetreten. Bitte versuche es erneut oder schreibe direkt an <a
+                                    href="mailto:creative.individual.design@gmail.com">creative.individual.design@gmail.com</a>.
+                            </p>
+                        </div>
                     </div>
 
                     <!-- Contact Info -->
                     <div>
-                        <div style="padding-left: var(--space-lg);">
+                        <div class="contact-info-wrapper">
                             <h2 style="margin-bottom: var(--space-lg);">Direkter Kontakt</h2>
-                            <p>Du kannst uns natürlich auch jederzeit direkt über E-Mail oder Telefon erreichen, wenn du z.B. direkt STL-Dateien anhängen möchtest.</p>
-                            
+                            <p>Du kannst uns natürlich auch jederzeit direkt über E-Mail oder Telefon erreichen, wenn du
+                                z.B. direkt STL-Dateien anhängen möchtest.</p>
+
                             <ul class="contact-info-list">
                                 <li>
                                     <span class="material-icons">email</span>
                                     <div>
                                         <strong>E-Mail</strong><br>
-                                        <a href="mailto:info@3d-nobbi.de">info@3d-nobbi.de</a>
+                                        <a
+                                            href="mailto:creative.individual.design@gmail.com">creative.individual.design@gmail.com</a>
                                     </div>
                                 </li>
                                 <li>
                                     <span class="material-icons">phone</span>
                                     <div>
                                         <strong>Telefon</strong><br>
-                                        <a href="tel:+491234567890">+49 123 456 7890</a>
+                                        <a href="tel:+4915758357198">+49 1575 8357198</a>
                                     </div>
                                 </li>
                                 <li>
                                     <span class="material-icons">location_on</span>
                                     <div>
                                         <strong>Standort</strong><br>
-                                        Musterstadt, Deutschland<br>
+                                        Eschweiler, Deutschland<br>
                                         (Kein lokales Ladengeschäft)
                                     </div>
                                 </li>
@@ -145,36 +181,12 @@
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-brand">
-                <img src="images/logo.png" alt="3D-Nobbi Logo" class="footer-logo">
-                <p class="footer-desc">Dein lokaler 3D-Druck Service für kreative und technische Lösungen.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Navigation</h4>
-                <ul>
-                    <li><a href="index.html">Startseite</a></li>
-                    <li><a href="projekte.html">Projekte</a></li>
-                    <li><a href="kontakt.html">Kontakt</a></li>
-                </ul>
-            </div>
-            <div class="footer-legal">
-                <h4>Rechtliches</h4>
-                <ul>
-                    <li><a href="impressum.html">Impressum / Datenschutz</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; <span id="year"></span> 3D-Nobbi. Alle Rechte vorbehalten.</p>
-            </div>
-        </div>
-    </footer>
+    <!-- Footer (von components.js befüllt) -->
+    <div id="footer-root"></div>
 
-    <!-- Custom JS -->
+    <!-- Scripts -->
+    <script src="js/components.js"></script>
     <script src="js/main.js"></script>
 </body>
+
 </html>
